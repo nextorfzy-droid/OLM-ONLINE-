@@ -1,0 +1,171 @@
+/* AUTO OLM — bản tĩnh, honest-by-design.
+   Bảng màu "đèn bàn học": nền mực đậm, điểm nhấn hổ phách như ánh đèn,
+   điểm phụ xanh lá dịu như cây trên bàn học. */
+:root{
+  --bg:#0b0f0d;
+  --bg-elev:#10140f;
+  --panel:#141a15;
+  --panel-2:#181f19;
+  --line:#28302a;
+  --line-soft:#1d241f;
+  --text:#eef1ec;
+  --muted:#99a69d;
+  --faint:#6d7a72;
+  --lamp:#e3b369;
+  --lamp-dim:#b8864a;
+  --leaf:#7fb39a;
+  --radius-lg:22px;
+  --radius-md:15px;
+  --radius-sm:10px;
+  --sidebar-w:242px;
+  --shadow-lg:0 30px 70px #00000066;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:26px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:14.5px;line-height:1.75;
+  min-height:100vh;
+}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:'Space Grotesk','Be Vietnam Pro',sans-serif}
+::selection{background:#e3b36933;color:var(--text)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:6px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- layout shell ---------- */
+.shell{display:flex;min-height:100vh}
+.side-nav{
+  width:var(--sidebar-w);flex:none;position:sticky;top:0;align-self:flex-start;height:100vh;
+  display:flex;flex-direction:column;padding:26px 18px;border-right:1px solid var(--line-soft);
+  background:var(--bg-elev);
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;padding:0 6px 22px;margin-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-name{font:600 13.5px 'Space Grotesk';letter-spacing:.4px;line-height:1.3}
+.brand-name b{display:block;color:var(--lamp);font-size:10.5px;font-weight:500;letter-spacing:1.6px;margin-top:1px}
+
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nav-list a{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:var(--radius-sm);
+  text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;
+  border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;
+}
+.nav-list a svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav-list a:hover{background:var(--panel);color:var(--text)}
+.nav-list a.active{background:var(--panel-2);color:var(--text);border-color:var(--line)}
+.nav-list a.active svg{opacity:1;color:var(--lamp)}
+
+.side-foot{margin-top:auto;padding-top:16px}
+.trust-note{display:flex;gap:9px;padding:13px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--panel);font-size:11px;color:var(--faint);line-height:1.7}
+.trust-note svg{width:15px;height:15px;flex:none;color:var(--leaf);margin-top:1px}
+
+.main{flex:1;min-width:0}
+.page{width:min(760px,calc(100% - 56px));margin:0 auto;padding:0 0 70px}
+
+/* ---------- mobile top bar (replaces sidebar) ---------- */
+.mobile-bar{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:58px 0 28px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--leaf);font-size:12px;font-weight:600;margin:0 0 16px}
+.hero-kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px #7fb39a1f}
+.hero h1{font:600 clamp(28px,4.6vw,40px)/1.22;letter-spacing:-.6px;margin:0 0 14px;max-width:16ch}
+.hero p{color:var(--muted);max-width:52ch;font-size:14px;line-height:1.85;margin:0 0 20px}
+.hero-pill{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:7px 14px;color:var(--lamp);font-size:11.5px;font-weight:600}
+
+.video-shell{
+  position:relative;aspect-ratio:16/7;max-height:320px;min-height:170px;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--bg-elev);
+  box-shadow:var(--shadow-lg);margin-top:30px;isolation:isolate;
+}
+.video-shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.video-shade{position:absolute;inset:0;background:linear-gradient(100deg,#0b0f0dd9,#0b0f0d35 55%,#0b0f0da6);pointer-events:none}
+.video-caption{position:absolute;left:24px;bottom:20px;pointer-events:none}
+.video-caption strong{font:600 clamp(20px,3vw,27px) 'Space Grotesk';letter-spacing:1px;color:#f3efe3}
+.video-caption small{display:block;margin-top:4px;font-size:10.5px;letter-spacing:1.6px;color:#c9d0c8}
+
+/* ---------- section scaffolding ---------- */
+section.block{padding:52px 0 8px;border-top:1px solid var(--line-soft)}
+section.block:first-of-type{border-top:none}
+.block-head{margin:0 0 22px}
+.block-head h2{font:600 24px/1.3;letter-spacing:-.4px;margin:0 0 8px}
+.block-head p{color:var(--muted);font-size:13px;line-height:1.8;margin:0;max-width:56ch}
+
+/* ---------- login card ---------- */
+.login-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px}
+.login-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+  padding:11px 16px;border-radius:11px;font:600 12.5px 'Be Vietnam Pro';cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:border-color .15s,transform .15s,background .15s;
+}
+.btn svg{width:15px;height:15px}
+.btn:hover{border-color:var(--lamp-dim);transform:translateY(-1px)}
+.btn.primary{background:var(--lamp);border-color:var(--lamp);color:#1a1510}
+.btn.primary:hover{background:#edc17e}
+
+.login-frame-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:#0c100d;min-height:520px}
+.login-frame-wrap iframe{width:100%;height:520px;border:0;display:block;background:#fff}
+.login-fallback{display:flex;gap:10px;margin-top:14px;padding:13px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--bg-elev)}
+.login-fallback svg{width:15px;height:15px;flex:none;color:var(--lamp);margin-top:2px}
+.login-fallback p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.8}
+
+/* ---------- guide steps (genuine sequence → numbering kept) ---------- */
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.step:first-child{border-top:none;padding-top:4px}
+.step-num{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 12px 'Space Grotesk';color:var(--lamp)}
+.step-body b{display:block;font-size:14px;margin-bottom:5px}
+.step-body p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8;max-width:54ch}
+.notice{margin-top:18px;display:flex;gap:10px;padding:14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel)}
+.notice svg{width:16px;height:16px;flex:none;color:var(--leaf);margin-top:2px}
+.notice p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.8}
+
+/* ---------- notes (notebook feel) ---------- */
+.notebook{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:
+    repeating-linear-gradient(180deg,var(--panel) 0,var(--panel) 29px,var(--line-soft) 30px),
+    var(--panel);
+  padding:20px;
+}
+.notebook::before{content:'';position:absolute;top:20px;bottom:20px;left:46px;width:1px;background:#caa06a26}
+.notebook textarea{
+  width:100%;min-height:200px;resize:vertical;background:transparent;border:0;color:var(--text);
+  padding:2px 2px 2px 34px;font:13px/30px 'Be Vietnam Pro';outline:none;position:relative;z-index:1;
+}
+.note-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.note-status{margin:10px 0 0;font-size:11.5px;color:var(--faint)}
+
+footer{border-top:1px solid var(--line-soft);padding:26px 0 10px;color:var(--faint);font-size:10.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- responsive: sidebar → sticky top bar ---------- */
+@media (max-width:880px){
+  .shell{display:block}
+  .side-nav{display:none}
+  .mobile-bar{
+    display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;height:60px;
+    padding:0 16px;background:#0b0f0df0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);
+  }
+  .mobile-bar .brand{border:0;padding:0;margin:0;flex:none}
+  .mobile-bar .brand-mark{width:30px;height:30px}
+  .mobile-bar .brand-name{font-size:11.5px}
+  .mobile-bar .nav-list{flex-direction:row;overflow-x:auto;gap:4px;flex:1;scrollbar-width:none}
+  .mobile-bar .nav-list::-webkit-scrollbar{display:none}
+  .mobile-bar .nav-list a{white-space:nowrap;padding:8px 11px;font-size:12px}
+  .mobile-bar .nav-list a svg{display:none}
+  .page{width:min(100% - 32px,760px)}
+  .hero{padding-top:30px}
+  .video-shell{aspect-ratio:16/9;max-height:none}
+  .login-frame-wrap,.login-frame-wrap iframe{min-height:420px;height:420px}
+  footer{flex-direction:column}
+}
+
+/* one orchestrated reveal on load — not per-card, just the hero */
+.reveal{opacity:0;transform:translateY(10px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
