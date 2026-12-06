@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f0d">
+<meta name="description" content="AUTO OLM — không gian học tập tĩnh, không backend, không lưu mật khẩu.">
+<title>AUTO OLM · OLM.VN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0f0d'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23e3b369'/%3E%3Crect x='14' y='19' width='4' height='9' rx='2' fill='%237fb39a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- desktop sidebar -->
+  <nav class="side-nav" aria-label="Điều hướng chính">
+    <a class="brand" href="#home">
+      <svg class="brand-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="36" height="36" rx="11" style="stroke:var(--line)"/>
+        <circle cx="19" cy="15" r="6.5" style="fill:var(--lamp)"/>
+        <rect x="16.5" y="23" width="5" height="10" rx="2.5" style="fill:var(--leaf)"/>
+      </svg>
+      <span class="brand-name">AUTO OLM<b>STUDY WORKSPACE</b></span>
+    </a>
+    <ul class="nav-list">
+      <li><a href="#home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/></svg>Trang chủ</a></li>
+      <li><a href="#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Đăng nhập</a></li>
+      <li><a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Hướng dẫn</a></li>
+      <li><a href="#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h9l4 4v12H6z"/><path d="M14 4v5h5M9 13h6M9 16.5h6"/></svg>Ghi chú</a></li>
+    </ul>
+    <div class="side-foot">
+      <div class="trust-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/></svg>
+        <span>Không có máy chủ trung gian. Mật khẩu của bạn chỉ gửi tới olm.vn.</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile top bar (same links, horizontal) -->
+  <div class="mobile-bar">
+    <a class="brand" href="#home">
+      <svg class="brand-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="36" height="36" rx="11" style="stroke:var(--line)"/>
+        <circle cx="19" cy="15" r="6.5" style="fill:var(--lamp)"/>
+        <rect x="16.5" y="23" width="5" height="10" rx="2.5" style="fill:var(--leaf)"/>
+      </svg>
+      <span class="brand-name">AUTO OLM</span>
+    </a>
+    <ul class="nav-list">
+      <li><a href="#home" class="active">Trang chủ</a></li>
+      <li><a href="#login">Đăng nhập</a></li>
+      <li><a href="#guide">Hướng dẫn</a></li>
+      <li><a href="#notes">Ghi chú</a></li>
+    </ul>
+  </div>
+
+  <main class="main">
+    <div class="page">
+
+      <section class="hero" id="home">
+        <div id="heroReveal" class="reveal">
+          <p class="hero-kicker">Góc học tập gọn gàng</p>
+          <h1>Một góc bàn học, tĩnh lặng hơn.</h1>
+          <p>Đăng nhập OLM.vn, xem lại hướng dẫn, và ghi chú đề bài để tự ôn tập — ở một chỗ, và chỉ vậy thôi.</p>
+          <span class="hero-pill">Miễn phí · Không nạp tiền</span>
+        </div>
+        <div class="video-shell" aria-label="Video giới thiệu OLM.VN">
+          <video id="mainVideo" autoplay muted loop playsinline preload="auto" tabindex="-1" draggable="false">
+            <source src="assets/video.mp4" type="video/mp4">
+          </video>
+          <div class="video-shade"></div>
+          <div class="video-caption"><strong>OLM.VN</strong><small>HỌC · SẮP XẾP · TẬP TRUNG</small></div>
+        </div>
+      </section>
+
+      <section class="block" id="login">
+        <div class="block-head">
+          <h2>Đăng nhập OLM.vn</h2>
+          <p>Khung bên dưới tải thẳng trang đăng nhập chính thức tại <b>olm.vn</b>. Tài khoản và mật khẩu của bạn gửi thẳng tới OLM — trang này không nhìn thấy, không lưu và không xử lý thông tin đó.</p>
+        </div>
+        <div class="login-card">
+          <div class="login-actions">
+            <a class="btn primary" href="https://olm.vn/login" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Mở OLM.vn trong tab mới
+            </a>
+            <button class="btn" type="button" id="reloadLoginFrame">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 4v4h-4M6 20v-4h4"/></svg>
+              Tải lại khung
+            </button>
+          </div>
+          <div class="login-frame-wrap">
+            <iframe id="olmLoginFrame" src="https://olm.vn/login" title="Đăng nhập OLM.VN" referrerpolicy="origin" loading="lazy"></iframe>
+          </div>
+          <div class="login-fallback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 9v4M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            <p>Nếu khung ở trên để trống hoặc báo lỗi, đó là vì OLM.vn chủ động chặn hiển thị trang đăng nhập trong khung nhúng để chống giả mạo — hãy dùng nút "Mở OLM.vn trong tab mới" ở trên, tương đương đăng nhập trực tiếp tại olm.vn.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="guide">
+        <div class="block-head">
+          <h2>Hướng dẫn nhanh</h2>
+          <p>Ba bước để bắt đầu. Không có bước nạp tiền hay tài khoản phụ.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body"><b>Đăng nhập</b><p>Dùng khung hoặc nút ở mục "Đăng nhập OLM.vn" phía trên — mật khẩu đi thẳng tới olm.vn, trang này không can thiệp.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body"><b>Mở bài tập trên OLM</b><p>Vào OLM.vn như bình thường để xem danh sách lớp, môn học và bài tập của riêng bạn.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body"><b>Ghi chú lại</b><p>Dán đề bài vào mục Ghi chú bên dưới để lưu tạm và tự ôn tập theo cách của bạn.</p></div>
+          </div>
+        </div>
+        <div class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/></svg>
+          <p>Trang này không có máy chủ đăng nhập riêng, không nhận hay lưu mật khẩu OLM dưới bất kỳ hình thức nào, và không tự động làm bài hoặc nộp bài hộ bạn.</p>
+        </div>
+      </section>
+
+      <section class="block" id="notes">
+        <div class="block-head">
+          <h2>Ghi chú học tập</h2>
+          <p>Dán đề bài vào đây để đọc lại hoặc sao chép khi cần. Nội dung chỉ nằm trên máy của bạn, không gửi đi đâu.</p>
+        </div>
+        <div class="notebook">
+          <textarea id="noteArea" rows="7" placeholder="Dán đề bài hoặc ghi chú của bạn tại đây…"></textarea>
+        </div>
+        <div class="note-actions">
+          <button class="btn primary" type="button" id="copyNoteBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>
+            Sao chép nội dung
+          </button>
+          <button class="btn" type="button" id="clearNoteBtn">Xóa nội dung</button>
+          <a class="btn" href="https://olm.vn/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            Mở OLM.vn
+          </a>
+        </div>
+        <p id="noteStatus" class="note-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer>
+        <span>AUTO OLM · Không gian học tập miễn phí</span>
+        <span>Không thu phí · Không có máy chủ trung gian</span>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
