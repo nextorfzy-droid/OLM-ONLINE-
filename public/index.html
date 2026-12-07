@@ -12,7 +12,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="auth-locked">
+<section class="auth-gate" id="authGate" aria-labelledby="gateTitle" aria-hidden="false">
+ <div class="auth-panel">
+  <a class="brand gate-brand" href="#"><span class="brand-mark">A·O</span><span class="brand-name">AUTO <b>OLM</b></span></a>
+  <p class="gate-eyebrow">✦ PRIVATE STUDY SPACE</p><h1 id="gateTitle">Chào mừng<br><span>trở lại.</span></h1>
+  <p class="gate-desc">Đăng nhập chỉ hoạt động khi bạn cấu hình máy chủ OLM chính thức hoặc backend đáng tin cậy của mình. Không nhập mật khẩu nếu chưa xác minh máy chủ.</p>
+  <form id="gateLoginForm" class="gate-form" novalidate>
+   <label for="gateUsername">Tên đăng nhập OLM</label><input name="username" id="gateUsername" autocomplete="username" required placeholder="Tên đăng nhập">
+   <label for="gatePassword">Mật khẩu</label><input name="password" id="gatePassword" type="password" autocomplete="current-password" required placeholder="Mật khẩu">
+   <button class="button primary" type="submit" id="gateSubmit">Đăng nhập <span>→</span></button>
+   <p class="auth-message" id="authMessage" role="status" aria-live="polite">Đăng nhập OLM chỉ bật khi backend đã được xác minh. Bạn vẫn có thể vào chế độ nhập Response JSON để xem danh sách bài học.</p>
+  </form>
+  <div class="gate-foot">AUTO OLM · LEARN WITH CLARITY</div>
+ </div>
+</section>
+
 <div class="shell">
 
   <!-- desktop sidebar -->
@@ -32,6 +47,7 @@
       <li><a href="#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h9l4 4v12H6z"/><path d="M14 4v5h5M9 13h6M9 16.5h6"/></svg>Ghi chú</a></li>
     </ul>
     <div class="side-foot">
+      <button class="btn" type="button" id="logoutBtn" style="width:100%;margin-bottom:14px">Đăng xuất</button>
       <div class="trust-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/></svg>
         <span>Không có máy chủ trung gian. Mật khẩu của bạn chỉ gửi tới olm.vn.</span>
@@ -79,25 +95,22 @@
       <section class="block" id="login">
         <div class="block-head">
           <h2>Đăng nhập OLM.vn</h2>
-          <p>Khung bên dưới tải thẳng trang đăng nhập chính thức tại <b>olm.vn</b>. Tài khoản và mật khẩu của bạn gửi thẳng tới OLM — trang này không nhìn thấy, không lưu và không xử lý thông tin đó.</p>
+          <p>OLM.vn không có trang đăng nhập riêng ở địa chỉ <code>/login</code> — nút "Đăng nhập" nằm ở góc trên bên phải trang chủ <b>olm.vn</b>. Bấm nút dưới đây để mở đúng trang chủ thật; tài khoản và mật khẩu của bạn gõ thẳng vào OLM, trang này không nhìn thấy, không lưu và không xử lý thông tin đó.</p>
         </div>
         <div class="login-card">
-          <div class="login-actions">
-            <a class="btn primary" href="https://olm.vn/login" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              Mở OLM.vn trong tab mới
-            </a>
-            <button class="btn" type="button" id="reloadLoginFrame">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 4v4h-4M6 20v-4h4"/></svg>
-              Tải lại khung
-            </button>
+          <div class="login-hero">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11"/><circle cx="14.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M13.3 15.3a2.4 2.4 0 0 1 2.4 0"/></svg>
+            <p>Bấm nút bên dưới, sau đó chọn <b>Đăng nhập</b> ở góc phải trên cùng trang olm.vn.</p>
           </div>
-          <div class="login-frame-wrap">
-            <iframe id="olmLoginFrame" src="https://olm.vn/login" title="Đăng nhập OLM.VN" referrerpolicy="origin" loading="lazy"></iframe>
+          <div class="login-actions">
+            <a class="btn primary" href="https://olm.vn/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Mở olm.vn
+            </a>
           </div>
           <div class="login-fallback">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 9v4M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>
-            <p>Nếu khung ở trên để trống hoặc báo lỗi, đó là vì OLM.vn chủ động chặn hiển thị trang đăng nhập trong khung nhúng để chống giả mạo — hãy dùng nút "Mở OLM.vn trong tab mới" ở trên, tương đương đăng nhập trực tiếp tại olm.vn.</p>
+            <p>Trang này không nhúng khung đăng nhập của OLM — vừa vì olm.vn không có route <code>/login</code> riêng để nhúng, vừa vì OLM (như nhiều trang khác) có thể chặn hiển thị trong iframe để chống giả mạo. Mở trực tiếp bằng nút trên là cách chắc chắn hoạt động.</p>
           </div>
         </div>
       </section>
@@ -157,5 +170,6 @@
   </main>
 </div>
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/login.js" defer></script>
 </body>
 </html>
