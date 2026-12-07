@@ -109,9 +109,11 @@ section.block:first-of-type{border-top:none}
 .btn.primary{background:var(--lamp);border-color:var(--lamp);color:#1a1510}
 .btn.primary:hover{background:#edc17e}
 
-.login-frame-wrap{position:relative;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:#0c100d;min-height:520px}
-.login-frame-wrap iframe{width:100%;height:520px;border:0;display:block;background:#fff}
+.login-hero{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line-soft);border-radius:var(--radius-md);background:var(--bg-elev);margin-bottom:16px}
+.login-hero svg{width:40px;height:40px;flex:none;color:var(--lamp)}
+.login-hero p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
 .login-fallback{display:flex;gap:10px;margin-top:14px;padding:13px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--bg-elev)}
+.login-fallback code,.block-head code{font:600 .95em 'Space Grotesk';color:var(--lamp);background:#e3b36918;padding:1px 5px;border-radius:5px}
 .login-fallback svg{width:15px;height:15px;flex:none;color:var(--lamp);margin-top:2px}
 .login-fallback p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.8}
 
@@ -162,10 +164,31 @@ footer{border-top:1px solid var(--line-soft);padding:26px 0 10px;color:var(--fai
   .page{width:min(100% - 32px,760px)}
   .hero{padding-top:30px}
   .video-shell{aspect-ratio:16/9;max-height:none}
-  .login-frame-wrap,.login-frame-wrap iframe{min-height:420px;height:420px}
+  .login-hero{flex-direction:column;text-align:center}
   footer{flex-direction:column}
 }
 
 /* one orchestrated reveal on load — not per-card, just the hero */
 .reveal{opacity:0;transform:translateY(10px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+
+
+/* Integrated OLM login gate (from Html-Olm-main), styled to match the AUTO OLM UI. */
+body.auth-locked{overflow:hidden}
+body.auth-locked>.shell{visibility:hidden;pointer-events:none}
+.auth-gate{display:none;position:fixed;inset:0;z-index:2000;overflow:auto;align-items:center;justify-content:center;padding:26px 18px;background:radial-gradient(ellipse at 78% 48%,#24251f 0%,#151718 38%,#101213 78%);color:var(--text,#f1f3ef);font-family:'Be Vietnam Pro',sans-serif}
+body.auth-locked .auth-gate{display:flex}
+.auth-panel{width:min(100%,430px);padding:30px;position:relative;border:1px solid var(--line,#303833);border-radius:20px;background:#191c1fef;box-shadow:0 25px 90px #0008}
+.gate-brand{display:flex;align-items:center;gap:10px;margin-bottom:28px;color:inherit;text-decoration:none;font-weight:700;letter-spacing:1.5px}
+.gate-eyebrow{margin:0 0 12px;color:var(--leaf,#a9c8b5);font-size:10px;letter-spacing:2px;font-weight:700}
+.auth-panel h1{margin:0;font:600 clamp(38px,8vw,54px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-2px}
+.auth-panel h1 span{color:var(--lamp,#d4c5a5)}
+.gate-desc{margin:16px 0 22px;color:var(--muted,#9ba69f);font-size:12px;line-height:1.85}
+.gate-form label{display:block;margin:15px 0 7px;color:#c8cbc6;font-size:11px;font-weight:600}
+.gate-form input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #393f3e;border-radius:9px;background:#121516;color:var(--text,#f1f3ef);font:inherit;font-size:13px;outline:none}
+.gate-form input:focus{border-color:#aaa18d;box-shadow:0 0 0 3px #c6b99d18}
+.gate-form button{width:100%;margin-top:20px}
+.auth-message{min-height:34px;margin:14px 0 0;color:#aeb6ae;font-size:10px;line-height:1.7}
+.auth-message.error{color:#e0a49a}.auth-message.pending{color:var(--lamp,#d4c5a5)}
+.gate-foot{margin-top:23px;color:#7f8981;font:600 8px 'Space Grotesk',sans-serif;letter-spacing:1.6px}
+@media(max-width:500px){.auth-panel{padding:23px}.auth-panel h1{font-size:44px}}
