@@ -36,12 +36,6 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  /* --- login iframe reload --- */
-  $('reloadLoginFrame')?.addEventListener('click', () => {
-    const f = $('olmLoginFrame');
-    if (f) f.src = f.src;
-  });
-
   /* --- notes: copy / clear (local only, nothing is sent anywhere) --- */
   const noteArea = $('noteArea');
   const noteStatus = $('noteStatus');
@@ -61,5 +55,26 @@
   /* --- one single orchestrated reveal for the hero, not per-section --- */
   requestAnimationFrame(() => {
     $('heroReveal')?.classList.add('in');
+  });
+
+
+  /* OLM session logout: clear server cookie, then require login again. */
+  const logoutButton = $('logoutBtn');
+  logoutButton?.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    try {
+      const response = await fetch('/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.loggedOut !== true || data.ok !== true) {
+        window.alert(data.error || 'Máy chủ chưa xác nhận đăng xuất.');
+      }
+    } catch (_) {
+      window.alert('Không kết nối được máy chủ đăng xuất. Giao diện sẽ khóa trên thiết bị này.');
+    } finally {
+      document.body.classList.add('auth-locked');
+      $('authGate')?.setAttribute('aria-hidden', 'false');
+      window.dispatchEvent(new Event('auto-olm-logout'));
+      logoutButton.disabled = false;
+    }
   });
 })();
