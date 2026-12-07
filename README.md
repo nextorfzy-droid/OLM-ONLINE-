@@ -1,44 +1,20 @@
-# AUTO OLM — Free static edition
+# AUTO OLM — giao diện gốc + đăng nhập OLM tích hợp
 
-Giao diện học tập tĩnh, không có backend, không xử lý mật khẩu OLM.
-
-## Đăng nhập OLM.VN hoạt động thế nào
-- Trang nhúng thẳng `https://olm.vn/login` trong một khung (iframe) và kèm nút
-  "Mở trang đăng nhập OLM.VN trong tab mới".
-- Khi bạn gõ tài khoản/mật khẩu, dữ liệu đi **trực tiếp tới olm.vn**, không đi
-  qua máy chủ nào của trang này. Trang không có backend để nhận, chuyển tiếp
-  hay lưu lại thông tin đăng nhập.
-- Một số website (gồm cả OLM.VN) chủ động chặn hiển thị trang đăng nhập trong
-  iframe để chống giả mạo (clickjacking). Nếu khung bị trống/báo lỗi, đây là
-  hành vi bảo mật bình thường từ phía OLM — hãy dùng nút "Mở tab mới", nó luôn
-  hoạt động vì đưa bạn thẳng tới olm.vn.
+## Đã ghép
+- Giữ giao diện, video, menu điều hướng, hướng dẫn và ghi chú từ `auto-olm-static.zip`.
+- Thêm màn hình đăng nhập, kiểm tra phiên và đăng xuất từ `Html-Olm-main.zip`.
+- Thêm Netlify Functions và cấu hình định tuyến `/login`, `/session`, `/logout`.
+- Đăng nhập ở ngay trên trang hiện tại, không mở tab/trang OLM khác.
 
 ## Triển khai
-1. Giải nén ZIP, đưa thư mục `public/` (toàn bộ nội dung web tĩnh) lên bất kỳ
-   dịch vụ hosting tĩnh nào: Netlify, Vercel, Cloudflare Pages, GitHub Pages…
-2. Không cần cấu hình biến môi trường hay function nào — không còn backend.
-3. Trên Netlify: Publish directory = `public` (đã khai báo sẵn trong
-   `netlify.toml`).
+1. Giải nén toàn bộ ZIP và đưa các tệp lên GitHub.
+2. Kết nối repository với Netlify.
+3. Build command để trống; Publish directory: `public`; Functions directory: `netlify/functions` (đã khai báo trong `netlify.toml`).
+4. Deploy lại sau khi cấu hình.
 
-## Cấu trúc
-- `public/index.html`: trang chính — Hero, khối Đăng nhập OLM.VN, và 3 tab:
-  Hướng dẫn / Tự động làm bài / Lấy đáp án.
-- `public/assets/video.mp4`: video nền, tự phát không tiếng, lặp, không có
-  điều khiển và không nhận thao tác chạm.
-- Tab "Tự động làm bài" có trình đọc Response JSON của
-  `list-courseware-of-student`: bạn tự dán JSON lấy từ Rest API Inspector của
-  trình duyệt để xem tên bài, môn, khóa học, lớp, trạng thái và liên kết OLM.
-  Việc đọc diễn ra hoàn toàn trên trình duyệt của bạn; trang không gửi JSON đó
-  đi đâu cả, và trình đọc bỏ qua danh sách thành viên/định danh cá nhân.
-- Tab "Lấy đáp án" chỉ là nơi dán/sao chép đề bài để tự ôn tập — không tự động
-  truy xuất đáp án riêng tư hay nộp bài hộ.
-
-## Những gì trang này KHÔNG làm (có chủ đích)
-- Không có máy chủ trung gian nhận/lưu/giả danh đăng nhập OLM.
-- Không tự động làm bài hoặc nộp bài thay người học.
-- Không truy xuất đáp án riêng tư hoặc dữ liệu học sinh khác ngoài những gì
-  bạn tự dán vào.
-
-## Chi phí
-Hosting tĩnh (Netlify/Vercel/Cloudflare Pages…) đều có gói miễn phí với giới
-hạn sử dụng. "Miễn phí" không có nghĩa là không giới hạn.
+## Lưu ý quan trọng về đăng nhập
+- Form gửi thông tin đăng nhập tới Netlify Function của chính website, sau đó function thử xác thực với `https://olm.vn`. Không nhập mật khẩu trên bản deploy nếu bạn chưa kiểm soát và xác minh domain Netlify/GitHub của mình.
+- Luồng backend hiện mô phỏng form/CSRF của OLM; OLM có thể thay đổi API, CSRF hoặc cơ chế xác thực. Vì vậy không thể đảm bảo đăng nhập thành công chỉ bằng sửa ZIP.
+- Nếu hiện lỗi CSRF/API không tương thích, cần cập nhật backend theo luồng đăng nhập chính thức hiện tại của OLM; không có cách sửa chắc chắn khi OLM chưa cung cấp endpoint tương thích.
+- Không chia sẻ mật khẩu, cookie hoặc tệp `.env` công khai.
+- Các chức năng tự động lấy đáp án riêng tư và tự động nộp bài vẫn bị vô hiệu hóa trong backend nguồn.
